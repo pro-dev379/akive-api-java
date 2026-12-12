@@ -132,9 +132,7 @@ public class ImageAsset {
     }
 
     private void validateProcessingState() {
-        if (this.masterObjectKey == null
-                || this.processingError != null
-                || this.processedAt != null) {
+        if (this.processingError != null || this.processedAt != null) {
             throw new BusinessRuleViolationException(INVALID_IMAGE_ASSET_STATE);
         }
     }

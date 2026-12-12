@@ -33,18 +33,20 @@ class ImageAssetTest {
 
     @Test
     void 이미지_업로드_대기_상태에서_변환본이_있으면_복원할_수_없다() {
+        ImageVariant imageVariant = thumbnailImageVariant(FIRST_IMAGE_VARIANT_ID, RECIPE_VERSION);
+
         assertInvalidState(() -> reconstructImageAsset(
-                MASTER_OBJECT_KEY,
+                null,
                 null,
                 UPLOADING,
                 null,
                 null,
-                List.of()
+                List.of(imageVariant)
         ));
     }
 
     @Test
-    void 이미지_변환_상태에서_마스터_객체_키와_부분_생성된_변환본이_존재할_수_있다() {
+    void 이미지_변환_중_상태에서_마스터_객체_키와_부분_생성된_변환본이_존재할_수_있다() {
         ImageVariant imageVariant = thumbnailImageVariant(FIRST_IMAGE_VARIANT_ID, RECIPE_VERSION);
 
         ImageAsset imageAsset = reconstructImageAsset(
@@ -62,14 +64,40 @@ class ImageAssetTest {
     }
 
     @Test
-    void 이미지_변환_중_상태에서_마스터_객체_키가_없으면_복원할_수_없다() {
+    void 이미지_변환_중_상태에서_오류_메시지가_있으면_복원할_수_없다() {
         assertInvalidState(() -> reconstructImageAsset(
+                MASTER_OBJECT_KEY,
                 null,
+                PROCESSING,
+                "변환 실패",
+                null,
+                List.of()
+        ));
+    }
+
+    @Test
+    void 이미지_변환_중_상태에서_처리_완료_시각이_있으면_복원할_수_없다() {
+        assertInvalidState(() -> reconstructImageAsset(
+                MASTER_OBJECT_KEY,
                 null,
                 PROCESSING,
                 null,
-                null,
+                PROCESSED_AT,
                 List.of()
+        ));
+    }
+
+    @Test
+    void 이미지_변환_완료_상태에서_마스터_객체_키가_없으면_복원할_수_없다() {
+        ImageVariant imageVariant = thumbnailImageVariant(FIRST_IMAGE_VARIANT_ID, RECIPE_VERSION);
+
+        assertInvalidState(() -> reconstructImageAsset(
+                null,
+                RECIPE_VERSION,
+                READY,
+                null,
+                PROCESSED_AT,
+                List.of(imageVariant)
         ));
     }
 
