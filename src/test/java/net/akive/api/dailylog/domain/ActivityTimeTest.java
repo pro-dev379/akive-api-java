@@ -28,20 +28,6 @@ class ActivityTimeTest {
     }
 
     @Test
-    void 시작_시간과_종료_시간이_같고_실제_집중_시간이_0초인_활동_시간_정보를_생성한다() {
-        ActivityTime activityTime = ActivityTime.of(
-                CURRENT_KOREAN_DATE_TIME,
-                CURRENT_KOREAN_DATE_TIME,
-                0L,
-                false,
-                CURRENT_INSTANT
-        );
-
-        assertThat(activityTime.durationSec()).isZero();
-        assertThat(activityTime.getFocusTimeSec()).isZero();
-    }
-
-    @Test
     void 실제_집중_시간이_null인_활동_시간_정보를_생성한다() {
         LocalDateTime endOn = CURRENT_KOREAN_DATE_TIME.minusHours(1);
         LocalDateTime startOn = endOn.minusHours(1);
@@ -49,6 +35,16 @@ class ActivityTimeTest {
         ActivityTime activityTime = ActivityTime.of(startOn, endOn, null, false, CURRENT_INSTANT);
 
         assertThat(activityTime.getFocusTimeSec()).isNull();
+    }
+
+    @Test
+    void 시작_시간과_종료_시간이_같으면_활동_시간_정보를_생성할_수_없다() {
+        LocalDateTime startAndEndOn = CURRENT_KOREAN_DATE_TIME.minusHours(1);
+
+        assertThatExceptionOfType(BusinessRuleViolationException.class)
+                .isThrownBy(() -> ActivityTime.of(startAndEndOn, startAndEndOn, 0L, false, CURRENT_INSTANT))
+                .extracting(BusinessRuleViolationException::getError)
+                .isEqualTo(INVALID_DATE_RANGE);
     }
 
     @Test
