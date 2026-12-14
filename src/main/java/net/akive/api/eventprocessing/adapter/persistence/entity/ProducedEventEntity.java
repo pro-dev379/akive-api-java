@@ -9,6 +9,7 @@ import net.akive.api.common.exception.internal.InvalidPersistedDataException;
 import net.akive.api.eventprocessing.domain.EventType;
 import net.akive.api.eventprocessing.domain.ProducedEvent;
 import net.akive.api.eventprocessing.domain.ProducedEventStatus;
+import org.hibernate.annotations.FractionalSeconds;
 import org.hibernate.annotations.JdbcTypeCode;
 
 import java.time.Instant;
@@ -59,13 +60,17 @@ public class ProducedEventEntity {
     @Column(nullable = false)
     private int retryCount;
 
+    @FractionalSeconds(6)
     @Column(nullable = false)
     private Instant nextAttemptAt;
 
+    @FractionalSeconds(6)
     private Instant processingStartedAt;
 
+    @FractionalSeconds(6)
     private Instant publishedAt;
 
+    @FractionalSeconds(6)
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
