@@ -33,7 +33,7 @@ public final class ActivityTime {
             boolean focusRateExcluded,
             Instant baseTime
     ) {
-        validateStartBeforeEnd(startOn, endOn);
+        requireStartNotAfterEnd(startOn, endOn);
         validateMaxPeriod(startOn, endOn);
         validateNotFuture(endOn, baseTime);
         validateFocusTimeSec(startOn, endOn, focusTimeSec);
@@ -70,15 +70,6 @@ public final class ActivityTime {
                 true,
                 toInstantAtServiceZone(this.endOn)
         );
-    }
-
-    private static void validateStartBeforeEnd(LocalDateTime startOn, LocalDateTime endOn) {
-        requireNonNull(startOn);
-        requireNonNull(endOn);
-
-        if (!startOn.isBefore(endOn)) {
-            throw new BusinessRuleViolationException(INVALID_DATE_RANGE);
-        }
     }
 
     private static void validateNotFuture(LocalDateTime endOn, Instant baseTime) {

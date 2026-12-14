@@ -60,8 +60,10 @@ interface DailyLogJpaRepository extends JpaRepository<DailyLogEntity, Long> {
         select count(d.dailyLogId) > 0
         from DailyLogEntity d
         where d.user.userId = :userId
-          and d.activityTime.startOn < :endOn
-          and d.activityTime.endOn > :startOn
+          and (
+              (d.activityTime.startOn < :endOn and d.activityTime.endOn > :startOn)
+              or (d.activityTime.startOn = :startOn and d.activityTime.endOn = :endOn)
+          )
     """)
     boolean existsOverlappingTimeByUserIdAndActivityTime(Long userId, LocalDateTime startOn, LocalDateTime endOn);
 
@@ -70,8 +72,10 @@ interface DailyLogJpaRepository extends JpaRepository<DailyLogEntity, Long> {
         from DailyLogEntity d
         where d.user.userId = :userId
           and d.dailyLogId <> :excludedDailyLogId
-          and d.activityTime.startOn < :endOn
-          and d.activityTime.endOn > :startOn
+          and (
+              (d.activityTime.startOn < :endOn and d.activityTime.endOn > :startOn)
+              or (d.activityTime.startOn = :startOn and d.activityTime.endOn = :endOn)
+          )
     """)
     boolean existsOverlappingTimeByUserIdAndActivityTimeAndDailyLogIdNot(
             Long userId,

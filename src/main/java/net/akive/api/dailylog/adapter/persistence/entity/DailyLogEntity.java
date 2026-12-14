@@ -26,13 +26,9 @@ import static net.akive.api.common.time.ServiceDayPolicy.toKoreanDate;
         name = "daily_log",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name = "ux-daily_log-user_id-log_on-start_on",
-                        columnNames = {"user_id", "log_on", "start_on"}
-                ),
-                @UniqueConstraint(
-                        name = "ux-daily_log-user_id-log_on-end_on",
-                        columnNames = {"user_id", "log_on", "end_on"}
-                ),
+                        name = "ux-daily_log-user_id-log_on-start_on-end_on",
+                        columnNames = {"user_id", "log_on", "start_on", "end_on"}
+                )
         }
 )
 @Getter
